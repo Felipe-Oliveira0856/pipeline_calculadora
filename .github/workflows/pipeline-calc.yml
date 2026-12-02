@@ -49,9 +49,41 @@ jobs:
       - name: Executar teste soma
         run: pytest test_soma.py
 
+  test_sub:
+    needs: test_soma
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Executar teste subtracao PHP
+        run: php test_sub.php
+  
+  test_mult:
+    needs: test_subtracao
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Executar teste de multiplicação em PHP
+        run: php test_mult.php
+  
 
   deploy:
-    needs: [test_soma]
+    needs: [test_soma, test_sub, test_mult]
     runs-on: ubuntu-latest
     
     steps:
